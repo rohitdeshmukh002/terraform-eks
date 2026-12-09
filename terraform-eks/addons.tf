@@ -25,7 +25,7 @@ resource "aws_eks_addon" "pod_identity" {
 resource "aws_eks_addon" "external_dns" {
   cluster_name  = var.cluster_name
   addon_name    = "external-dns"
-  addon_version = "v0.24.0-eksbuild.2"
+  addon_version = "v0.24.0-eksbuild.1"
   depends_on = [
     aws_eks_cluster.rohit_eks,
     aws_eks_node_group.eks-grp

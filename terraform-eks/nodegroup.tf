@@ -23,7 +23,7 @@ resource "aws_eks_node_group" "eks-grp" {
   scaling_config {
     desired_size = 2
     min_size     = 1
-    max_size     = 2
+    max_size     = 4
   }
 
   tags = {
@@ -44,9 +44,12 @@ resource "aws_eks_node_group" "eks-grp" {
     update_strategy = "DEFAULT"
   }
 
-  remote_access {
-    ec2_ssh_key = "cluster.pub"
+  dynamic "remote_access" {
+    for_each = var.node_key_name == null ? [] : [var.node_key_name]
 
-    source_security_group_ids = [var.security_grp]
+    content {
+      ec2_ssh_key               = remote_access.value
+      source_security_group_ids = [var.security_grp]
+    }
   }
 }
