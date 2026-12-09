@@ -3,6 +3,10 @@ resource "aws_eks_cluster" "rohit_eks" {
   role_arn = var.cluster_role_arn
   version  = "1.36"
 
+  access_config {
+    authentication_mode = "API_AND_CONFIG_MAP"
+  }
+
   upgrade_policy {
     support_type = "STANDARD"
   }
